@@ -1,10 +1,4 @@
 'use strict';
-// Insert session-specific quiz URLs here when supplied by the teacher.
-const WAYGROUND = {s6s1:'',s6s2:'',s6s3:'',s6s4:'',s6s5:''};
-for (const button of document.querySelectorAll('[data-wayground]')) {
-  const url=WAYGROUND[button.dataset.wayground];
-  if(url){const a=document.createElement('a');a.className='btn';a.href=url;a.target='_blank';a.rel='noopener';a.textContent='🎮 À toi de jouer ! · Wayground';button.replaceWith(a);}
-}
 for (const container of document.querySelectorAll('[data-cards]')) {
   for (const [front,back] of JSON.parse(container.dataset.cards)) {
     const card=document.createElement('button');card.type='button';card.className='flip';card.setAttribute('aria-pressed','false');
