@@ -16,7 +16,7 @@ for (const container of document.querySelectorAll('[data-quiz]')) {
     const field=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=`${i+1}. ${prompt}`;const choices=document.createElement('div');choices.className='choices';
     const feedback=document.createElement('p');feedback.className='feedback';feedback.setAttribute('aria-live','polite');
     options.forEach((option,j)=>{const btn=document.createElement('button');btn.type='button';btn.className='choice';btn.textContent=option;btn.addEventListener('click',()=>{attempts++;const ok=j===answer;if(ok)correct++;for(const [k,b] of [...choices.children].entries()){b.disabled=true;if(k===answer)b.classList.add('good');}if(!ok)btn.classList.add('bad');feedback.textContent=(ok?'✓ Bonne réponse. ':'✗ Réponse attendue : '+options[answer]+'. ')+explanation;feedback.classList.add(ok?'good':'bad');update();});choices.append(btn);});field.append(legend,choices,feedback);container.append(field);
-  });const reset=document.createElement('button');reset.type='button';reset.className='reset';reset.textContent='↻ Recommencer le quiz';reset.addEventListener('click',render);container.append(reset);};render();
+  });const reset=document.createElement('button');reset.type='button';reset.className='reset';reset.textContent='↻ Recommencer l’exercice';reset.addEventListener('click',render);container.append(reset);};render();
 }
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.!?]/g,'').trim().replace(/\s+/g,' ');
 for(const [group,container] of [...document.querySelectorAll('[data-practice]')].entries()){
